@@ -71,22 +71,6 @@ ESP32 · ESP32-S2 · ESP32-S3 · ESP32-C3 · ESP32-C6 · ESP32-H2 · ESP32-C5
 
 ---
 
-### 生产构建
-
-```powershell
-cd "g:\htm_file\esp32_flash\esptool-js -2\examples\typescript"
-npm.cmd run build
-```
-
-输出目录：`examples/typescript/dist/`，包含可直接部署到任意静态服务器的完整站点。
-
-### 清理缓存
-
-```powershell
-npm.cmd run clean
-```
-
----
 
 ## 工程结构
 
