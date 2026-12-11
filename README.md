@@ -71,42 +71,6 @@ ESP32 · ESP32-S2 · ESP32-S3 · ESP32-C3 · ESP32-C6 · ESP32-H2 · ESP32-C5
 
 ---
 
-## 开发者快速开始
-
-### 环境要求
-
-- Node.js ≥ 16
-- npm / pnpm / yarn
-
-### 克隆 & 安装
-
-```bash
-git clone <repo-url>
-cd esptool-js
-
-# 安装根依赖（esptool-js 核心库）
-npm install
-
-# 构建核心库（example 需要 lib 输出）
-npm run build
-
-# 进入 TypeScript 示例（本项目的主工程）
-cd examples/typescript
-npm install
-```
-
-### 开发模式
-
-```powershell
-# Windows PowerShell
-cd "g:\htm_file\esp32_flash\esptool-js -2\examples\typescript"
-npm.cmd run dev
-```
-
-Dev 服务器启动后访问：**http://localhost:1234**
-
-> ⚠️ Windows 下 `npm.cmd` 必须加 `.cmd` 后缀，否则 PowerShell 执行策略会拦截。
-
 ### 生产构建
 
 ```powershell
@@ -130,43 +94,14 @@ npm.cmd run clean
 esptool-js -2/
 ├── src/                         # esptool-js 核心库（不改）
 │   ├── esploader.ts             #   ESPLoader 主类
-│   ├── webserial.ts             #   Transport（Web Serial 封装）
-│   ├── reset.ts                 #   复位策略
-│   ├── stubFlasher.ts           #   Stub flasher 引导
 │   └── targets/                 #   各芯片 ROM/stub
 │
 └── examples/typescript/         # ⭐ 本项目主工程
     ├── src/
     │   ├── index.html           #   全部 CSS + HTML 模板
     │   ├── index.ts             #   主逻辑：三步向导 / 弹窗 / 烧录流程
-    │   ├── models.ts            #   WledModel 接口 + setModels()
-    │   ├── fw-source.ts         #   远程固件源（GitHub+Gitee 竞速拉取）
-    │   └── github.ts            #   GitHub API 辅助
-    ├── assets/                  #   图标、favicon
-    ├── dist/                    #   构建产物
     ├── package.json
     └── tsconfig.json
-```
-
----
-
-## 远程固件仓库
-
-固件索引托管在 GitHub，Gitee 镜像加速国内访问：
-
-```
-jacker-25/WLED-Firmware-Collection/
-├── meta.json            # 轻量型号列表（型号 id / 名称 / 芯片 / bin 名）
-├── release.json         # 完整索引（models + bins + 版本数组）
-├── release_latest.json  # 仅最新 stable 版本
-└── firmwares/<bin>/<stable|beta>/<bin>_<version>.bin
-```
-
-固件加载优先级：`meta.json` → `release.json`（带 5 分钟 localStorage 缓存）。
-
-**缓存清理（浏览器 Console）：**
-```js
-for (const k of Object.keys(localStorage)) if (k.startsWith("fw_src_")) localStorage.removeItem(k)
 ```
 
 ---
