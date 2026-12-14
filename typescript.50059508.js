@@ -8624,6 +8624,314 @@ class $d2bbb828b377f05f$export$237d90817cb05a2f {
 const $d2bbb828b377f05f$export$6c2c9a00e27c07e8 = new $d2bbb828b377f05f$var$Serial();
 
 
+// ============================================================================
+// 国际化字典 —— 编译时宏切换
+// 修改 LANG 常量后重新 build，生成对应语言的 dist/
+// 另一种语言的字符串会被 TypeScript / Parcel tree-shake 掉，不进产物
+// ============================================================================
+/** 👉 切换语言就改这一行！重新 build 生效 */ // export const LANG: "zh" | "en" = "zh";
+const $e717ec760da48baa$export$ce37e184d908d785 = "en";
+const $e717ec760da48baa$var$zh = {
+    // ---------- 向导状态 ----------
+    "wiz.text0": "\u8BF7\u5C06\u4F60\u7684\u8BBE\u5907\u63D2\u5165 USB \u63A5\u53E3",
+    "wiz.text1": "\u6B63\u5728\u68C0\u6D4B\u82AF\u7247\u2026",
+    "wiz.text2": "\u82AF\u7247\uFF1A<b>{chip}</b> \xb7 Flash {flash}MB",
+    "wiz.text3": "\u6B63\u5728\u4E0B\u8F7D\u56FA\u4EF6\u2026",
+    "wiz.text4": "\u6B63\u5728\u64E6\u9664\u8BBE\u5907\u2026",
+    "wiz.text5": "\u6B63\u5728\u5199\u5165\u56FA\u4EF6\u2026",
+    "wiz.text6": "\u70E7\u5F55\u5B8C\u6210\uFF01",
+    "wiz.text7": "\u8FDE\u63A5\u4F60\u7684\u8BBE\u5907\u5F00\u59CB\u70E7\u5F55",
+    // ---------- 向导步骤 ----------
+    "step1.title": "\u8FDE\u63A5\u8BBE\u5907",
+    "step1.desc": "\u5C06 ESP32 \u5F00\u53D1\u677F\u63A5\u5165 USB",
+    "step2.title": "\u9009\u62E9\u56FA\u4EF6",
+    "step2.desc": "\u9009\u62E9\u578B\u53F7\u548C\u56FA\u4EF6\u7248\u672C",
+    "step3.title": "\u70E7\u5F55\u56FA\u4EF6",
+    "step3.desc": "\u4E00\u952E\u70E7\u5F55\u65B0\u56FA\u4EF6",
+    // ---------- 按钮 ----------
+    "btn.connect": "\u8FDE\u63A5",
+    "btn.select": "\u9009\u62E9",
+    "btn.flash": "\u5F00\u59CB\u70E7\u5F55",
+    "btn.download": "\u4E0B\u8F7D",
+    "btn.downloading": "\u4E0B\u8F7D\u4E2D...",
+    "btn.cancel": "\u53D6\u6D88",
+    "btn.confirm": "\u786E\u5B9A",
+    "btn.close": "\u5173\u95ED",
+    "btn.retry": "\u91CD\u8BD5",
+    // ---------- 弹窗标题 ----------
+    "modal.pick.title": "\u9009\u62E9\u578B\u53F7\u4E0E\u56FA\u4EF6",
+    "modal.pick.title2": "\u9009\u62E9\u6CE2\u7279\u7387",
+    "modal.fw.title": "\u4E0B\u8F7D WLED \u56FA\u4EF6",
+    "modal.warn.title": "\u63D0\u793A",
+    "modal.err.title": "\u9519\u8BEF",
+    "modal.safemode.title": "Safemode \u8BBE\u5907",
+    // ---------- 弹窗内容 ----------
+    "modal.pick.emptyModel": "\u8BF7\u5148\u9009\u62E9\u578B\u53F7",
+    "modal.pick.emptyFw": "\u8BE5\u578B\u53F7\u6682\u65E0\u56FA\u4EF6<br><small>\u56FA\u4EF6\u5305\uFF1A{bin}</small>",
+    "modal.fw.emptyModel": "\u8BF7\u5148\u9009\u62E9\u578B\u53F7",
+    "modal.fw.emptyFw": "\u8BE5\u578B\u53F7\u6682\u65E0\u7A33\u5B9A\u7248\u56FA\u4EF6",
+    "modal.pick.hint1": "\u8BF7\u9009\u62E9\u578B\u53F7",
+    "modal.pick.hint2": "\u8BF7\u9009\u62E9\u56FA\u4EF6\u7248\u672C",
+    "modal.fw.hint1": "\u8BF7\u9009\u62E9\u578B\u53F7",
+    "modal.fw.hint2": "\u8BF7\u9009\u62E9\u7248\u672C\u53F7",
+    "modal.fw.count_suffix": "{n}\u7248",
+    "modal.fw.picked": "{model} \u2192 {version} \xb7 {size}",
+    "modal.fw.downloading": "\u6B63\u5728\u62C9\u53D6\u56FA\u4EF6\uFF0C\u8BF7\u7A0D\u5019\u2026",
+    "modal.fw.done": "\u2705 {name} \u5DF2\u53D1\u9001\u5230\u4E0B\u8F7D\u961F\u5217",
+    "modal.fw.fail": "\u274C \u4E0B\u8F7D\u5931\u8D25\uFF1A{msg}",
+    "modal.connect.first": "\u26A0\uFE0F \u8BF7\u5148\u70B9\u300C\u8FDE\u63A5\u300D\u68C0\u6D4B\u8BBE\u5907",
+    "modal.connect.noSerial": "\u26A0\uFE0F \u6D4F\u89C8\u5668\u672A\u68C0\u6D4B\u5230\u8BBE\u5907\uFF0C\u8BF7\u68C0\u67E5 USB \u8FDE\u63A5",
+    "modal.connect.wrongChip": "\u26A0\uFE0F \u68C0\u6D4B\u5230\u7684\u82AF\u7247\u578B\u53F7\u4E0E\u6240\u9009\u56FA\u4EF6\u4E0D\u5339\u914D",
+    "modal.flash.confirm": "\u5373\u5C06\u64E6\u9664\u6574\u4E2A\u8BBE\u5907\u5E76\u5199\u5165\u65B0\u56FA\u4EF6\u3002<br><br><b>\u76EE\u6807\uFF1A{model}</b><br><b>\u56FA\u4EF6\uFF1A{version}</b><br><br>\u70E7\u5F55\u8FC7\u7A0B\u4E2D\u8BF7\u52FF\u65AD\u7535\u3002",
+    "modal.flash.safemode": "\u68C0\u6D4B\u5230\u8BBE\u5907\u5904\u4E8E <b>Safemode</b>\u3002<br>\u8FD9\u662F\u4E3A\u4F60\u7684\u8BBE\u5907\u51C6\u5907\u7684\u56FA\u4EF6\u5417\uFF1F<br><br>\u786E\u8BA4\u7EE7\u7EED\u70E7\u5F55\u5C06\u65E0\u6CD5\u6062\u590D\u539F\u6709\u914D\u7F6E\u3002",
+    // ---------- 日志 ----------
+    "log.connected": "\u5DF2\u83B7\u53D6\u4E32\u53E3\uFF0C\u6B63\u5728\u6253\u5F00\u4F20\u8F93\u5C42\u2026",
+    "log.baudSwitch": "\u70E7\u5F55\u6CE2\u7279\u7387\u5207\u6362\u4E3A {baud}",
+    "log.baudFail": "\u6CE2\u7279\u7387\u5207\u6362\u5931\u8D25\uFF08{err}\uFF09\uFF0C\u4ECD\u7528 115200 \u70E7\u5F55",
+    "log.baudOk": "\u2705 \u6CE2\u7279\u7387\u5207\u6362\u4E3A {baud}",
+    "log.baudFail2": "\u6CE2\u7279\u7387\u5207\u6362\u5931\u8D25\uFF0C\u70E7\u5F55\u65F6\u53EF\u80FD\u7528 115200\uFF1A{err}",
+    "log.flashStart": "==== \u5F00\u59CB\u70E7\u5F55 ====",
+    "log.flashTarget": "\u76EE\u6807\uFF1A{model} \u2192 {version}",
+    "log.flashChip": "\u82AF\u7247\uFF1A{chip} \xb7 Flash {flash}MB \xb7 \u56FA\u4EF6\u5305\uFF1A{bin}",
+    "log.loaded": "\uD83D\uDE80 WLED Web Flash \u5DF2\u52A0\u8F7D \u2014 esptool-js + \u4E09\u6B65\u5411\u5BFC",
+    // ---------- 烧录阶段 ----------
+    "phase.connect": "\u6B63\u5728\u8FDE\u63A5\u2026",
+    "phase.erase": "\u6B63\u5728\u64E6\u9664\u2026",
+    "phase.write": "\u6B63\u5728\u5199\u5165\u2026",
+    // ---------- 顶部 / 脚注 ----------
+    "top.console": "\u63A7\u5236\u53F0",
+    "top.download": "\u56FA\u4EF6\u4E0B\u8F7D",
+    "foot.safemode": "\u8BBE\u5907\u5904\u4E8E safemode\uFF1A\u4E4B\u524D\u7684\u56FA\u4EF6\u542F\u52A8\u5931\u8D25\u4E86",
+    // ---------- 烧录完成 ----------
+    "done.title": "\u70E7\u5F55\u5B8C\u6210\uFF01",
+    "done.subtitle": "\u8BBE\u5907\u5DF2\u6210\u529F\u5199\u5165\uFF0C\u6309 RST \u91CD\u542F\u5373\u53EF\u8FD0\u884C\u65B0\u56FA\u4EF6\u3002",
+    // ---------- 其他 ----------
+    "beta.tag": "Beta",
+    "latest.tag": "\u6700\u65B0",
+    "stable.title": "\u7A33\u5B9A\u7248",
+    "beta.title": "\u9884\u53D1\u5E03 Beta",
+    "safemode.tag": "Safemode",
+    // ---------- 向导状态/脚注（补充） ----------
+    "wiz.text_full": "\u8BF7\u5C06\u4F60\u7684<b>\u8BBE\u5907</b>\u63D2\u5165 USB \u63A5\u53E3\uFF0C<br>\u7136\u540E\u70B9\u51FB<b>\u8FDE\u63A5</b>\u6309\u94AE\u7EE7\u7EED\u3002",
+    "wiz.connected_ok": "\u8BF7\u9009\u62E9\u8BBE\u5907\u578B\u53F7\u3001\u56FA\u4EF6\u7248\u672C\u548C\u6CE2\u7279\u7387\u3002",
+    "wiz.select_model": "\u8BF7\u5728\u4E0B\u65B9\u5217\u8868\u4E2D\u9009\u62E9\u4F60\u7684 WLED \u578B\u53F7",
+    "wiz.flash_ready": "\u5DF2\u9009\u62E9 <b>{model}</b> \u2192 <b>{version}</b> \xb7 \u6CE2\u7279\u7387 <b>{baud}</b>\uFF0C\u70B9\u51FB<b>\u70E7\u5F55</b>\u5F00\u59CB\u3002",
+    "foot.no_serial": "\u5F53\u524D\u6D4F\u89C8\u5668\u4E0D\u652F\u6301 Web Serial\uFF0C\u8BF7\u4F7F\u7528\u684C\u9762\u7248 Chrome \u6216 Edge\u3002",
+    "foot.request_port": "\u6B63\u5728\u8BF7\u6C42\u4E32\u53E3\u6743\u9650\u2026",
+    "foot.iframe_block": "\u4E32\u53E3\u6743\u9650\u88AB\u6D4F\u89C8\u5668\u62E6\u622A\u3002\u82E5\u4F60\u662F\u5728 iframe \u91CC\u6253\u5F00\u672C\u9875\uFF0C\u8BF7\u6539\u4E3A\u65B0\u7A97\u53E3\u76F4\u63A5\u6253\u5F00\u3002",
+    "foot.connect_fail": "\u8FDE\u63A5\u5931\u8D25\uFF1A{err}",
+    "foot.browser_hint": "\u63D0\u793A\uFF1A\u672C\u9875\u9700\u4F7F\u7528\u684C\u9762\u7248 Chrome / Edge \u6253\u5F00",
+    "foot.download_triggered": "\u2705 \u5DF2\u89E6\u53D1\u4E0B\u8F7D\uFF1A{name}\uFF0C\u8BF7\u67E5\u770B\u6D4F\u89C8\u5668\u4E0B\u8F7D\u9879",
+    "log.connect_fail": "\u274C \u8FDE\u63A5\u5931\u8D25\uFF1A{err}",
+    "log.chip_detected": "\u2705 \u8BC6\u522B\u82AF\u7247\uFF1A{chip}",
+    "log.download_done_src": "\u56FA\u4EF6\u4E0B\u8F7D\u5B8C\u6210\uFF0C{size} \xb7 \u6765\u6E90\u7ADE\u901F\uFF08GitHub vs Gitee\uFF09",
+    "log.flash_complete_log": "==== \u70E7\u5F55\u5B8C\u6210 ====",
+    "log.flash_fail": "\u274C \u70E7\u5F55\u5931\u8D25\uFF1A{msg}",
+    // ---------- 向导 step label（补充） ----------
+    "step1.label_init": "\u8FDE\u63A5\u4F60\u7684\u8BBE\u5907\u5F00\u59CB\u70E7\u5F55",
+    "step1.label_on": "\u5F53\u524D\u8BBE\u5907\uFF1A<br>{name}<br><small>{chip} \xb7 {note}</small>",
+    "step1.reconnect": "\u65AD\u5F00 / \u5176\u4ED6\u8BBE\u5907 \u203A",
+    "step2.label_empty": "\u9009\u62E9\u578B\u53F7\u548C\u56FA\u4EF6\u7248\u672C",
+    "step2.label_ok": "\u5DF2\u9009\u62E9 {model} \u2192 {version} \xb7 \u6CE2\u7279\u7387 {baud}\uFF0C\u70B9\u51FB<b>\u70E7\u5F55</b>\u5F00\u59CB\u3002",
+    "step2.current_device": "<b>\u5F53\u524D\u8BBE\u5907\uFF1A</b><br>{name}<br><small>{chip} \xb7 {note}</small>",
+    "step2.change_firmware": "\u66F4\u6362\u578B\u53F7/\u56FA\u4EF6 \u203A",
+    "step3.label_empty": "\u70B9\u51FB\u70E7\u5F55\u5F00\u59CB",
+    // ---------- 弹窗标题/列标题（补充） ----------
+    "modal.fetch_fail_title": "\u52A0\u8F7D\u56FA\u4EF6\u5E93\u5931\u8D25",
+    "modal.fetch_fail_body": "\u65E0\u6CD5\u4ECE\u8FDC\u7A0B\u4ED3\u5E93\u62C9\u53D6\u7248\u672C\u4FE1\u606F",
+    "modal.ver_fetch_fail": "\u8FDC\u7A0B\u7248\u672C\u62C9\u53D6\u5931\u8D25",
+    "modal.fw_lib_title": "\u56FA\u4EF6\u5E93",
+    "modal.fw_hint_pick": "\u8BF7\u9009\u62E9\u578B\u53F7\u548C\u7248\u672C",
+    "modal.log_empty_title": "\u4E0B\u8F7D\u65E5\u5FD7",
+    "modal.log_empty_body": "\u5F53\u524D\u6CA1\u6709\u70E7\u5F55\u65E5\u5FD7\u53EF\u6253\u5305\u3002<br>\u8BF7\u5148\u8FDE\u63A5\u8BBE\u5907\u6216\u6267\u884C\u70E7\u5F55\u64CD\u4F5C\u3002",
+    "modal.flash_confirm_title": "\u786E\u8BA4\u70E7\u5F55",
+    "modal.flash_confirm": "\u70E7\u5F55\u6B64\u56FA\u4EF6\u5C06\u64E6\u9664\u8BBE\u5907\u4E0A\u7684\u539F\u6709\u56FA\u4EF6\uFF0C\u7528\u6237\u6570\u636E\u53EF\u80FD\u4E22\u5931\uFF0C\u8BF7\u8C28\u614E\u64CD\u4F5C\u3002<br><br><b>{model} \u2192 {version}</b><br>\u56FA\u4EF6\uFF1A{bin} ({size})<br><br>\u8BF7\u5728\u70E7\u5F55\u8FC7\u7A0B\u4E2D\u4E0D\u8981\u62D4\u51FA\u8BBE\u5907\u6216\u5173\u95ED\u6D4F\u89C8\u5668\u3002",
+    "modal.flash_confirm_body": "\u5373\u5C06\u64E6\u9664\u6574\u4E2A\u8BBE\u5907\u5E76\u5199\u5165\u65B0\u56FA\u4EF6\u2026 \u70E7\u5F55\u8FC7\u7A0B\u4E2D\u8BF7\u52FF\u65AD\u7535\u3002",
+    "modal.err_default": "\u9519\u8BEF",
+    "modal.err_check": "\u8BF7\u68C0\u67E5\uFF1A<br>\xb7 USB \u7EBF\u662F\u5426\u7A33\u5B9A<br>\xb7 \u8BBE\u5907\u662F\u5426\u88AB\u62D4\u51FA<br>\xb7 \u6CE2\u7279\u7387\u662F\u5426\u8FC7\u9AD8\uFF08\u5EFA\u8BAE 115200 \u91CD\u8BD5\uFF09",
+    "modal.safemode.browser": "\u274C Safari \u6D4F\u89C8\u5668\u4E0D\u652F\u6301 Web Serial",
+    "modal.safemode.browser_hint": "\u8BF7\u4F7F\u7528\u684C\u9762\u7248 Chrome \u6216 Edge \u6D4F\u89C8\u5668\u6253\u5F00\u672C\u9875\u3002",
+    // ---------- 弹窗按钮/footer（补充） ----------
+    "btn.continue": "\u7EE7\u7EED",
+    "btn.choose_again": "\u66F4\u6362\u578B\u53F7/\u56FA\u4EF6 \u203A",
+    "btn.disconnect": "\u65AD\u5F00 / \u5176\u4ED6\u8BBE\u5907 \u203A",
+    "btn.current_device": "\u5F53\u524D\u8BBE\u5907\uFF1A",
+    // ---------- 列标题 ----------
+    "col.model": "\u578B\u53F7",
+    "col.firmware": "\u56FA\u4EF6\u7248\u672C",
+    "col.baud": "\u6CE2\u7279\u7387",
+    "col.current_baud": "\u6CE2\u7279\u7387 {baud}",
+    // ---------- 波特率 tip ----------
+    "baud.tip_conservative": "\u4FDD\u5B88 \xb7 \u6700\u7A33",
+    "baud.tip_recommended": "\u63A8\u8350 \xb7 \u5FEB 4\xd7",
+    "baud.tip_extreme": "\u6781\u901F \xb7 \u53EF\u80FD\u4E0D\u7A33",
+    // ---------- 顶部按钮 label ----------
+    "top.forum": "\u8BBA\u575B",
+    "top.clear": "\u6E05\u5C4F",
+    "top.flash": "\u70E7\u5F55",
+    // ---------- 其他 phase ----------
+    "phase.preparing": "\u51C6\u5907\u4E2D\u2026"
+};
+const $e717ec760da48baa$var$en = {
+    // ---------- Wizard status ----------
+    "wiz.text0": "Please plug your device into a USB port",
+    "wiz.text1": "Detecting chip\u2026",
+    "wiz.text2": "Chip: <b>{chip}</b> \xb7 Flash {flash}MB",
+    "wiz.text3": "Downloading firmware\u2026",
+    "wiz.text4": "Erasing device\u2026",
+    "wiz.text5": "Writing firmware\u2026",
+    "wiz.text6": "Flashing complete!",
+    "wiz.text7": "Connect your device to start",
+    // ---------- Wizard steps ----------
+    "step1.title": "Connect",
+    "step1.desc": "Plug your ESP32 dev board into USB",
+    "step2.title": "Select Firmware",
+    "step2.desc": "Pick model and firmware version",
+    "step3.title": "Flash Firmware",
+    "step3.desc": "One-click flash new firmware",
+    // ---------- Buttons ----------
+    "btn.connect": "Connect",
+    "btn.select": "Select",
+    "btn.flash": "Flash",
+    "btn.download": "Download",
+    "btn.downloading": "Downloading...",
+    "btn.cancel": "Cancel",
+    "btn.confirm": "OK",
+    "btn.close": "Close",
+    "btn.retry": "Retry",
+    // ---------- Modal titles ----------
+    "modal.pick.title": "Select Model & Firmware",
+    "modal.pick.title2": "Select Baud Rate",
+    "modal.fw.title": "Download WLED Firmware",
+    "modal.warn.title": "Notice",
+    "modal.err.title": "Error",
+    "modal.safemode.title": "Safemode Device",
+    // ---------- Modal content ----------
+    "modal.pick.emptyModel": "Please select a model first",
+    "modal.pick.emptyFw": "No firmware for this model<br><small>Firmware: {bin}</small>",
+    "modal.fw.emptyModel": "Please select a model first",
+    "modal.fw.emptyFw": "No stable firmware for this model",
+    "modal.pick.hint1": "Please select model",
+    "modal.pick.hint2": "Please select firmware version",
+    "modal.fw.hint1": "Please select model",
+    "modal.fw.hint2": "Please select version",
+    "modal.fw.count_suffix": "{n} versions",
+    "modal.fw.picked": "{model} \u2192 {version} \xb7 {size}",
+    "modal.fw.downloading": "Fetching firmware, please wait\u2026",
+    "modal.fw.done": "\u2705 {name} queued for download",
+    "modal.fw.fail": "\u274C Download failed: {msg}",
+    "modal.connect.first": '\u26A0\uFE0F Click "Connect" to detect device first',
+    "modal.connect.noSerial": "\u26A0\uFE0F No device detected \u2014 check USB cable",
+    "modal.connect.wrongChip": "\u26A0\uFE0F Detected chip does not match selected firmware",
+    "modal.flash.confirm": "The device will be fully erased and new firmware written.<br><br><b>Target: {model}</b><br><b>Firmware: {version}</b><br><br>Do not power off during flashing.",
+    "modal.flash.safemode": "Device is in <b>Safemode</b>.<br>Is this firmware meant for your device?<br><br>Continuing will remove the old firmware permanently.",
+    // ---------- Logs ----------
+    "log.connected": "Serial port opened, starting transport layer\u2026",
+    "log.baudSwitch": "Baud rate switched to {baud}",
+    "log.baudFail": "Baud switch failed ({err}), falling back to 115200",
+    "log.baudOk": "\u2705 Baud rate = {baud}",
+    "log.baudFail2": "Baud switch failed, using 115200: {err}",
+    "log.flashStart": "==== Flashing started ====",
+    "log.flashTarget": "Target: {model} \u2192 {version}",
+    "log.flashChip": "Chip: {chip} \xb7 Flash {flash}MB \xb7 Firmware: {bin}",
+    "log.loaded": "\uD83D\uDE80 WLED Web Flash ready \u2014 esptool-js + 3-step wizard",
+    // ---------- Flash phases ----------
+    "phase.connect": "Connecting\u2026",
+    "phase.erase": "Erasing\u2026",
+    "phase.write": "Writing\u2026",
+    // ---------- Top / Footer ----------
+    "top.console": "Logs",
+    "top.download": "Download FW",
+    "foot.safemode": "Device in safemode: previous firmware failed to boot",
+    // ---------- Done ----------
+    "done.title": "Flash succeeded!",
+    "done.subtitle": "Device written successfully. Press RST to reboot.",
+    // ---------- Misc ----------
+    "beta.tag": "Beta",
+    "latest.tag": "Latest",
+    "stable.title": "Stable",
+    "beta.title": "Pre-release Beta",
+    "safemode.tag": "Safemode",
+    // ---------- Wizard status / Footer (extra) ----------
+    "wiz.text_full": "Please plug your <b>device</b> into a USB port,<br>then click <b>Connect</b> to continue.",
+    "wiz.connected_ok": "Select your device model, firmware version and baud rate.",
+    "wiz.select_model": "Select your WLED model from the list below",
+    "wiz.flash_ready": "Selected <b>{model}</b> \u2192 <b>{version}</b> \xb7 Baud rate <b>{baud}</b>, click <b>Flash</b> to start.",
+    "foot.no_serial": "Your browser does not support Web Serial. Please use desktop Chrome or Edge.",
+    "foot.request_port": "Requesting serial port permission\u2026",
+    "foot.iframe_block": "Serial port permission was blocked by the browser. If you are viewing this page inside an iframe, please open it in a new window.",
+    "foot.connect_fail": "Connection failed: {err}",
+    "foot.browser_hint": "Tip: please open this page in desktop Chrome / Edge",
+    "foot.download_triggered": "\u2705 Download triggered: {name}. Check your browser downloads.",
+    "log.connect_fail": "\u274C Connection failed: {err}",
+    "log.chip_detected": "\u2705 Detected chip: {chip}",
+    "log.download_done_src": "Firmware downloaded, {size} \xb7 dual-source race (GitHub vs Gitee)",
+    "log.flash_complete_log": "==== Flash complete ====",
+    "log.flash_fail": "\u274C Flash failed: {msg}",
+    // ---------- Wizard step labels (extra) ----------
+    "step1.label_init": "Connect your device to start flashing",
+    "step1.label_on": "Current device:<br>{name}<br><small>{chip} \xb7 {note}</small>",
+    "step1.reconnect": "Disconnect / other device \u203A",
+    "step2.label_empty": "Select model and firmware version",
+    "step2.label_ok": "Selected {model} \u2192 {version} \xb7 Baud rate {baud}, click <b>Flash</b> to start.",
+    "step2.current_device": "<b>Current device:</b><br>{name}<br><small>{chip} \xb7 {note}</small>",
+    "step2.change_firmware": "Change model / firmware \u203A",
+    "step3.label_empty": "Click Flash to start",
+    // ---------- Modal titles / Column headers (extra) ----------
+    "modal.fetch_fail_title": "Failed to load firmware index",
+    "modal.fetch_fail_body": "Unable to fetch release info from remote repository",
+    "modal.ver_fetch_fail": "Failed to fetch remote releases",
+    "modal.fw_lib_title": "Firmware Library",
+    "modal.fw_hint_pick": "Select model and version",
+    "modal.log_empty_title": "Download Logs",
+    "modal.log_empty_body": "No flash logs to package yet.<br>Connect a device or run a flash first.",
+    "modal.flash_confirm_title": "Confirm Flash",
+    "modal.flash_confirm": "Flashing this firmware will erase the existing firmware on the device, and user data may be lost. Proceed with caution.<br><br><b>{model} \u2192 {version}</b><br>Firmware: {bin} ({size})<br><br>Do not unplug the device or close the browser during flashing.",
+    "modal.flash_confirm_body": "The entire device will be erased and new firmware written\u2026 Do not power off during flashing.",
+    "modal.err_default": "Error",
+    "modal.err_check": "Please check:<br>\xb7 USB cable is stable<br>\xb7 Device is still plugged in<br>\xb7 Baud rate is too high (try 115200)",
+    "modal.safemode.browser": "\u274C Safari does not support Web Serial",
+    "modal.safemode.browser_hint": "Please use desktop Chrome or Edge.",
+    // ---------- Modal buttons / footer (extra) ----------
+    "btn.continue": "Continue",
+    "btn.choose_again": "Change model / firmware \u203A",
+    "btn.disconnect": "Disconnect / other device \u203A",
+    "btn.current_device": "Current device:",
+    // ---------- Column headers ----------
+    "col.model": "Model",
+    "col.firmware": "Firmware",
+    "col.baud": "Baud",
+    "col.current_baud": "Baud {baud}",
+    // ---------- Baud rate tips ----------
+    "baud.tip_conservative": "Safe \xb7 most reliable",
+    "baud.tip_recommended": "Recommended \xb7 4\xd7 faster",
+    "baud.tip_extreme": "Ultra \xb7 may be unstable",
+    // ---------- Top button labels ----------
+    "top.forum": "Forum",
+    "top.clear": "Clear",
+    "top.flash": "Flash",
+    // ---------- Other phases ----------
+    "phase.preparing": "Preparing\u2026"
+};
+const $e717ec760da48baa$var$dict = $e717ec760da48baa$export$ce37e184d908d785 === "en" ? $e717ec760da48baa$var$en : $e717ec760da48baa$var$zh;
+function $e717ec760da48baa$export$71511d61b312f219(key, vars) {
+    let s = $e717ec760da48baa$var$dict[key];
+    if (!s) {
+        // fallback：如果 key 没翻，就原样返回 key，方便调试
+        console.warn(`[i18n] \u{672A}\u{7FFB}\u{8BD1}: ${key}`);
+        s = key;
+    }
+    if (vars) for(const k in vars)s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(vars[k]));
+    return s;
+}
+function $e717ec760da48baa$export$37a287266092eea8(root = document) {
+    root.querySelectorAll("[data-i18n]").forEach((el)=>{
+        const key = el.dataset.i18n;
+        el.textContent = $e717ec760da48baa$export$71511d61b312f219(key);
+    });
+}
+
+
 /**
  * 型号库接口定义 + 远程加载
  * ----------------------------------------------------------------
@@ -8661,7 +8969,8 @@ const $9a0a70fde08c0ab8$export$da345c9701160bab = {
  *
  * 每个固件条目的 url_github / url_gitee 字段已由 build_release.mjs 生成，
  * 前端下载 bin 时同样走双源竞速。
- */ // ========= 仓库配置 =========
+ */ 
+// ========= 仓库配置 =========
 const $c8d0cda675c311ab$var$OWNER = "jacker-25";
 const $c8d0cda675c311ab$var$REPO = "WLED-Firmware-Collection";
 const $c8d0cda675c311ab$var$BRANCH = "main";
@@ -8703,11 +9012,24 @@ const $c8d0cda675c311ab$var$CACHE_PREFIX = "fw_src_";
     try {
         const obj = JSON.parse(text);
         // Gitee API 返回 { encoding: "base64", content: "..." }
-        if (obj && obj.encoding === "base64" && obj.content) return JSON.parse($c8d0cda675c311ab$var$b64ToUtf8(obj.content));
-        return obj; // GitHub raw 直接就是 JSON
+        if (obj && obj.encoding === "base64" && obj.content) return $c8d0cda675c311ab$var$cleanRemoteData(JSON.parse($c8d0cda675c311ab$var$b64ToUtf8(obj.content)));
+        return $c8d0cda675c311ab$var$cleanRemoteData(obj); // GitHub raw 直接就是 JSON
     } catch  {
         throw new Error("JSON parse fail: " + text.slice(0, 80));
     }
+}
+/**
+ * 清洗远程固件库元数据里的中文后缀（note/series 里带的中文只在中国仓库里才出现）。
+ * 只有英文版才清洗，中文版保留原样让国内用户看到 "网口版" / "普通" 等分类。
+ */ function $c8d0cda675c311ab$var$cleanRemoteData(obj) {
+    if ((0, $e717ec760da48baa$export$ce37e184d908d785) !== "en") return obj; // 中文版直接返回，不动远程数据
+    if (!obj || typeof obj !== "object") return obj;
+    if (Array.isArray(obj.models)) for (const m of obj.models){
+        if (typeof m.note === "string") m.note = m.note.replace(/[\u4e00-\u9fff]+$/, "") // 尾部中文后缀
+        .replace(/\s+/g, " ").trim();
+        if (typeof m.series === "string") m.series = m.series.replace(/普通/g, "Standard").trim();
+    }
+    return obj;
 }
 /**
  * 用多个 URL 竞速，返回第一个成功的 JSON。
@@ -8720,7 +9042,7 @@ const $c8d0cda675c311ab$var$CACHE_PREFIX = "fw_src_";
         const raw = localStorage.getItem(cacheFullKey);
         if (raw) {
             const c = JSON.parse(raw);
-            if (c?.d && Date.now() - c.t < $c8d0cda675c311ab$var$CACHE_TTL) return c.d;
+            if (c?.d && Date.now() - c.t < $c8d0cda675c311ab$var$CACHE_TTL) return $c8d0cda675c311ab$var$cleanRemoteData(c.d);
         }
     } catch  {}
     // 2) 构造源 URL + cache-buster
@@ -8777,7 +9099,7 @@ const $c8d0cda675c311ab$var$CACHE_PREFIX = "fw_src_";
                 const c = JSON.parse(raw);
                 if (c?.d) {
                     console.warn(`[fw-source] \u{7F51}\u{7EDC}\u{5168}\u{90E8}\u{5931}\u{8D25}\u{FF0C}\u{4F7F}\u{7528}\u{65E7}\u{7F13}\u{5B58}\u{FF08}${cacheKey}\u{FF09}`);
-                    return c.d;
+                    return $c8d0cda675c311ab$var$cleanRemoteData(c.d);
                 }
             }
         } catch  {}
@@ -8944,6 +9266,9 @@ const $382e02c9bbd5d50b$var$$ = (id)=>document.getElementById(id);
 }
 // 刷新页面 → 强制关掉所有运行态残留
 window.addEventListener("DOMContentLoaded", ()=>{
+    (0, $e717ec760da48baa$export$37a287266092eea8)(); // 🔑 翻译 HTML 里所有 data-i18n 元素
+    // wiz-text 有 HTML 标签（<b>/<br>），applyI18n 的 textContent 方案覆盖不了，单独 innerHTML
+    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = (0, $e717ec760da48baa$export$71511d61b312f219)("wiz.text_full");
     $382e02c9bbd5d50b$var$showStatus("text");
 });
 // ---------------------------------------------------------------------------
@@ -9084,7 +9409,7 @@ function $382e02c9bbd5d50b$var$closeModal() {
     $382e02c9bbd5d50b$var$openModal((desc ? `<div class="text-muted small text-center mb-3">${desc}</div>` : "") + `<div id="mlist">` + items.map((it, i)=>`<label class="radio-row" data-i="${i}">` + `<input type="radio" class="form-check-input" name="pk">` + `<span><span class="t">${it.title}</span>` + (it.sub ? `<span class="s">${it.sub}</span>` : "") + `</span>` + (it.tag ? `<span class="r">${it.tag}</span>` : "") + `</label>`).join("") + `</div>`, title);
     // 按钮放到 footer
     const footer = $382e02c9bbd5d50b$var$$("modal-footer");
-    footer.innerHTML = `<button class="btn btn-secondary" data-bs-dismiss="modal">\u{53D6}\u{6D88}</button>
+    footer.innerHTML = `<button class="btn btn-secondary" data-bs-dismiss="modal">${(0, $e717ec760da48baa$export$71511d61b312f219)("btn.cancel")}</button>
                       <button class="btn btn-primary" id="mok" disabled>${okText}</button>`;
     let picked = -1;
     const mlist = document.getElementById("mlist");
@@ -9123,9 +9448,9 @@ function $382e02c9bbd5d50b$var$closeModal() {
 $382e02c9bbd5d50b$var$$("btn-1").addEventListener("click", async ()=>{
     // 点"连接"按钮 → 先关掉所有完成/进度状态（不管后面连接成功与否）
     $382e02c9bbd5d50b$var$showStatus("text");
-    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = "\u8BF7\u5C06\u4F60\u7684<b>\u8BBE\u5907</b>\u63D2\u5165 USB \u63A5\u53E3\uFF0C<br>\u7136\u540E\u70B9\u51FB<b>\u8FDE\u63A5</b>\u6309\u94AE\u7EE7\u7EED\u3002";
+    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = (0, $e717ec760da48baa$export$71511d61b312f219)("wiz.text_full");
     if (!("serial" in globalThis.navigator)) {
-        $382e02c9bbd5d50b$var$setFoot("\u5F53\u524D\u6D4F\u89C8\u5668\u4E0D\u652F\u6301 Web Serial\uFF0C\u8BF7\u4F7F\u7528\u684C\u9762\u7248 Chrome \u6216 Edge\u3002");
+        $382e02c9bbd5d50b$var$setFoot((0, $e717ec760da48baa$export$71511d61b312f219)("foot.no_serial"));
         return;
     }
     if ($382e02c9bbd5d50b$var$S.esploader) {
@@ -9140,11 +9465,11 @@ $382e02c9bbd5d50b$var$$("btn-1").addEventListener("click", async ()=>{
         return;
     }
     try {
-        $382e02c9bbd5d50b$var$setFoot("\u6B63\u5728\u8BF7\u6C42\u4E32\u53E3\u6743\u9650\u2026");
+        $382e02c9bbd5d50b$var$setFoot((0, $e717ec760da48baa$export$71511d61b312f219)("foot.request_port"));
         if ($382e02c9bbd5d50b$var$CONFIG.LOG_WINDOW) $382e02c9bbd5d50b$var$logBox.classList.add("show");
         // requestPort 必须留在 click 同步栈里
         $382e02c9bbd5d50b$var$S.port = await $382e02c9bbd5d50b$var$serialLib.requestPort({});
-        $382e02c9bbd5d50b$var$logInfo("\u5DF2\u83B7\u53D6\u4E32\u53E3\uFF0C\u6B63\u5728\u6253\u5F00\u4F20\u8F93\u5C42\u2026");
+        $382e02c9bbd5d50b$var$logInfo((0, $e717ec760da48baa$export$71511d61b312f219)("log.connected"));
         $382e02c9bbd5d50b$var$S.transport = new (0, $80e4e612188926ca$export$86495b081fef8e52)($382e02c9bbd5d50b$var$S.port, true);
         // 默认用 115200 打开，main() 过程中会自动握手
         const flashOptions = {
@@ -9154,22 +9479,32 @@ $382e02c9bbd5d50b$var$$("btn-1").addEventListener("click", async ()=>{
         };
         $382e02c9bbd5d50b$var$S.esploader = new (0, $24743912972f6267$export$b0f7a6c745790308)(flashOptions);
         $382e02c9bbd5d50b$var$S.chip = await $382e02c9bbd5d50b$var$S.esploader.main();
-        $382e02c9bbd5d50b$var$logOk(`\u{2705} \u{8BC6}\u{522B}\u{82AF}\u{7247}\u{FF1A}${$382e02c9bbd5d50b$var$S.chip}`);
+        $382e02c9bbd5d50b$var$logOk((0, $e717ec760da48baa$export$71511d61b312f219)("log.chip_detected", {
+            chip: $382e02c9bbd5d50b$var$S.chip
+        }));
         // 握手必须用 115200，成功后切到用户选的波特率烧录
         if ($382e02c9bbd5d50b$var$S.baudRate !== 115200) try {
             $382e02c9bbd5d50b$var$S.esploader.baudrate = $382e02c9bbd5d50b$var$S.baudRate; // 绕过 private
             await $382e02c9bbd5d50b$var$S.esploader.changeBaud(); // 发 CHANGE_BAUDRATE + 重连串口
-            $382e02c9bbd5d50b$var$logInfo(`\u{70E7}\u{5F55}\u{6CE2}\u{7279}\u{7387}\u{5207}\u{6362}\u{4E3A} ${$382e02c9bbd5d50b$var$S.baudRate}`);
+            $382e02c9bbd5d50b$var$logInfo((0, $e717ec760da48baa$export$71511d61b312f219)("log.baudSwitch", {
+                baud: $382e02c9bbd5d50b$var$S.baudRate
+            }));
         } catch (e) {
-            $382e02c9bbd5d50b$var$logWarn(`\u{6CE2}\u{7279}\u{7387}\u{5207}\u{6362}\u{5931}\u{8D25}\u{FF08}${e?.message || e}\u{FF09}\u{FF0C}\u{4ECD}\u{7528} 115200 \u{70E7}\u{5F55}`);
+            $382e02c9bbd5d50b$var$logWarn((0, $e717ec760da48baa$export$71511d61b312f219)("log.baudFail", {
+                err: e?.message || e
+            }));
             $382e02c9bbd5d50b$var$S.esploader.baudrate = 115200;
         }
         // MAC / Flash 不再读取（用户不需要看见底层参数，烧录时自动处理）
         $382e02c9bbd5d50b$var$onConnected();
     } catch (e) {
-        $382e02c9bbd5d50b$var$logErr("\u274C \u8FDE\u63A5\u5931\u8D25\uFF1A" + (e.message || e.name));
-        if (e.name === "SecurityError" || e.name === "NotAllowedError") $382e02c9bbd5d50b$var$setFoot("\u4E32\u53E3\u6743\u9650\u88AB\u6D4F\u89C8\u5668\u62E6\u622A\u3002\u82E5\u4F60\u662F\u5728 iframe \u91CC\u6253\u5F00\u672C\u9875\uFF0C\u8BF7\u6539\u4E3A\u65B0\u7A97\u53E3\u76F4\u63A5\u6253\u5F00\u3002");
-        else if (e.name !== "NotFoundError") $382e02c9bbd5d50b$var$setFoot("\u8FDE\u63A5\u5931\u8D25\uFF1A" + (e.message || e.name));
+        $382e02c9bbd5d50b$var$logErr((0, $e717ec760da48baa$export$71511d61b312f219)("log.connect_fail", {
+            err: e.message || e.name
+        }));
+        if (e.name === "SecurityError" || e.name === "NotAllowedError") $382e02c9bbd5d50b$var$setFoot((0, $e717ec760da48baa$export$71511d61b312f219)("foot.iframe_block"));
+        else if (e.name !== "NotFoundError") $382e02c9bbd5d50b$var$setFoot((0, $e717ec760da48baa$export$71511d61b312f219)("foot.connect_fail", {
+            err: e.message || e.name
+        }));
         await $382e02c9bbd5d50b$var$disconnect();
     }
 });
@@ -9185,7 +9520,7 @@ async function $382e02c9bbd5d50b$var$disconnect() {
     $382e02c9bbd5d50b$var$S.chipFlash = null;
     // 只恢复按钮显示，不碰 showStatus / goto（调用方自己决定状态）
     const b1 = $382e02c9bbd5d50b$var$$("btn-1");
-    b1.textContent = "\u8FDE\u63A5";
+    b1.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("btn.connect");
     b1.disabled = false;
     b1.classList.remove("ghost", "link");
     b1.style.display = "";
@@ -9199,7 +9534,7 @@ async function $382e02c9bbd5d50b$var$disconnect() {
 function $382e02c9bbd5d50b$var$onConnected() {
     const info = $382e02c9bbd5d50b$var$S.port?.getInfo?.() || {};
     const usb = info.usbProductId ? ` \xb7 USB ID ${info.usbVendorId}:${info.usbProductId}` : "";
-    $382e02c9bbd5d50b$var$setLabel(1, `<b>${$382e02c9bbd5d50b$var$S.chip}</b> \xb7 USB ID ${info.usbVendorId || "?"}:${info.usbProductId || "?"}<br>` + `<a class="link" id="reconnect">\u{65AD}\u{5F00} / \u{5176}\u{4ED6}\u{8BBE}\u{5907} \u{203A}</a>`);
+    $382e02c9bbd5d50b$var$setLabel(1, `<b>${$382e02c9bbd5d50b$var$S.chip}</b> \xb7 USB ID ${info.usbVendorId || "?"}:${info.usbProductId || "?"}<br>` + `<a class="link" id="reconnect">${(0, $e717ec760da48baa$export$71511d61b312f219)("step1.reconnect")}</a>`);
     $382e02c9bbd5d50b$var$$("reconnect").addEventListener("click", async ()=>{
         await $382e02c9bbd5d50b$var$disconnect();
         // 主动断开 → 回到初始状态
@@ -9214,12 +9549,12 @@ function $382e02c9bbd5d50b$var$onConnected() {
     $382e02c9bbd5d50b$var$$("btn-1").style.display = "none";
     // 设备已连接 → 状态区显示引导用户选择
     $382e02c9bbd5d50b$var$showStatus("text");
-    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = "\u8BF7\u9009\u62E9\u8BBE\u5907\u578B\u53F7\u3001\u56FA\u4EF6\u7248\u672C\u548C\u6CE2\u7279\u7387\u3002";
+    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = (0, $e717ec760da48baa$export$71511d61b312f219)("wiz.connected_ok");
     $382e02c9bbd5d50b$var$goto(2);
-    $382e02c9bbd5d50b$var$setLabel(2, "\u8BF7\u5728\u4E0B\u65B9\u5217\u8868\u4E2D\u9009\u62E9\u4F60\u7684 WLED \u578B\u53F7");
+    $382e02c9bbd5d50b$var$setLabel(2, (0, $e717ec760da48baa$export$71511d61b312f219)("wiz.select_model"));
     // 显示 btn-2（选择）彩色，btn-3 保持隐藏
     const b2 = $382e02c9bbd5d50b$var$$("btn-2");
-    b2.textContent = "\u9009\u62E9";
+    b2.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("btn.select");
     b2.style.display = ""; // 显示
     b2.classList.remove("link"); // 不是链接样式
     b2.classList.remove("ghost"); // 主按钮彩色
@@ -9242,7 +9577,7 @@ $382e02c9bbd5d50b$var$$("btn-2").addEventListener("click", async ()=>{
         }
         $382e02c9bbd5d50b$var$S.release = await (0, $c8d0cda675c311ab$export$43da8f9f3db85bc9)();
     } catch (e) {
-        $382e02c9bbd5d50b$var$openModal(`<div class="text-center text-danger mb-2">\u{65E0}\u{6CD5}\u{4ECE}\u{8FDC}\u{7A0B}\u{4ED3}\u{5E93}\u{62C9}\u{53D6}\u{7248}\u{672C}\u{4FE1}\u{606F}</div>` + `<div class="text-center text-muted small">${e.message}</div>`, "\u52A0\u8F7D\u56FA\u4EF6\u5E93\u5931\u8D25");
+        $382e02c9bbd5d50b$var$openModal(`<div class="text-center text-danger mb-2">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.fetch_fail_body")}</div>` + `<div class="text-center text-muted small">${e.message}</div>`, (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fetch_fail_title"));
         return;
     }
     // 型号按 chip 分组排序，让同芯片型号排在一起
@@ -9257,23 +9592,23 @@ $382e02c9bbd5d50b$var$$("btn-2").addEventListener("click", async ()=>{
         {
             v: 115200,
             label: "115200",
-            tip: "\u4FDD\u5B88 \xb7 \u6700\u7A33"
+            tip: (0, $e717ec760da48baa$export$71511d61b312f219)("baud.tip_conservative")
         },
         {
             v: 460800,
             label: "460800",
-            tip: "\u63A8\u8350 \xb7 \u5FEB 4\xd7"
+            tip: (0, $e717ec760da48baa$export$71511d61b312f219)("baud.tip_recommended")
         },
         {
             v: 921600,
             label: "921600",
-            tip: "\u6781\u901F \xb7 \u53EF\u80FD\u4E0D\u7A33"
+            tip: (0, $e717ec760da48baa$export$71511d61b312f219)("baud.tip_extreme")
         }
     ];
     $382e02c9bbd5d50b$var$openModal(// `<div class="text-center text-muted small mb-3">先选择你的板卡型号、固件版本，再挑选烧录波特率</div>` +
-    `<div style="display:flex;gap:0;border:1px solid #eee;border-radius:8px;overflow:hidden;background:#fff;height:var(--picker-h)">` + `<div style="flex:var(--col-model-f);min-width:0;border-right:1px solid #eee;display:flex;flex-direction:column">` + `<div style="font-size:11px;letter-spacing:1px;color:#aaa;text-align:center;padding:9px 0;border-bottom:1px solid #eee;background:#fcfcfc">\u{578B}\u{53F7}</div>` + `<div id="c1list" style="flex:1;overflow:auto"></div>` + `</div>` + `<div style="flex:var(--col-version-f);min-width:0;border-right:1px solid #eee;display:flex;flex-direction:column">` + `<div style="font-size:11px;letter-spacing:1px;color:#aaa;text-align:center;padding:9px 0;border-bottom:1px solid #eee;background:#fcfcfc">\u{56FA}\u{4EF6}\u{7248}\u{672C}</div>` + `<div id="c2list" style="flex:1;overflow:auto"></div>` + `</div>` + `<div style="flex:0 0 var(--col-baud-w);min-width:0;display:flex;flex-direction:column">` + `<div style="font-size:11px;letter-spacing:1px;color:#aaa;text-align:center;padding:9px 0;border-bottom:1px solid #eee;background:#fcfcfc">\u{6CE2}\u{7279}\u{7387}</div>` + `<div id="c3list" style="flex:1;overflow:auto"></div>` + `</div>` + `</div>` + `<div id="pick-footer" style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#666"></div>`, "\u9009\u62E9\u578B\u53F7\u4E0E\u56FA\u4EF6", "", "picker");
+    `<div style="display:flex;gap:0;border:1px solid #eee;border-radius:8px;overflow:hidden;background:#fff;height:var(--picker-h)">` + `<div style="flex:var(--col-model-f);min-width:0;border-right:1px solid #eee;display:flex;flex-direction:column">` + `<div style="font-size:11px;letter-spacing:1px;color:#aaa;text-align:center;padding:9px 0;border-bottom:1px solid #eee;background:#fcfcfc">${(0, $e717ec760da48baa$export$71511d61b312f219)("col.model")}</div>` + `<div id="c1list" style="flex:1;overflow:auto"></div>` + `</div>` + `<div style="flex:var(--col-version-f);min-width:0;border-right:1px solid #eee;display:flex;flex-direction:column">` + `<div style="font-size:11px;letter-spacing:1px;color:#aaa;text-align:center;padding:9px 0;border-bottom:1px solid #eee;background:#fcfcfc">${(0, $e717ec760da48baa$export$71511d61b312f219)("col.firmware")}</div>` + `<div id="c2list" style="flex:1;overflow:auto"></div>` + `</div>` + `<div style="flex:0 0 var(--col-baud-w);min-width:0;display:flex;flex-direction:column">` + `<div style="font-size:11px;letter-spacing:1px;color:#aaa;text-align:center;padding:9px 0;border-bottom:1px solid #eee;background:#fcfcfc">${(0, $e717ec760da48baa$export$71511d61b312f219)("col.baud")}</div>` + `<div id="c3list" style="flex:1;overflow:auto"></div>` + `</div>` + `</div>` + `<div id="pick-footer" style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#666"></div>`, (0, $e717ec760da48baa$export$71511d61b312f219)("modal.pick.title"), "", "picker");
     // 确认按钮放到 footer
-    $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = `<button class="btn btn-primary" id="mok" disabled>\u{786E}\u{8BA4}</button>`;
+    $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = `<button class="btn btn-primary" id="mok" disabled>${(0, $e717ec760da48baa$export$71511d61b312f219)("btn.confirm")}</button>`;
     // --- 渲染型号列 ---
     function renderC1() {
         const $c1 = $382e02c9bbd5d50b$var$$("c1list");
@@ -9292,12 +9627,14 @@ $382e02c9bbd5d50b$var$$("btn-2").addEventListener("click", async ()=>{
     function renderC2() {
         const $c2 = $382e02c9bbd5d50b$var$$("c2list");
         if (!mOn || !$382e02c9bbd5d50b$var$S.release) {
-            $c2.innerHTML = `<div class="empty" style="padding:30px 10px;color:#bbb;text-align:center;font-size:13px">\u{8BF7}\u{5148}\u{9009}\u{62E9}\u{578B}\u{53F7}</div>`;
+            $c2.innerHTML = `<div class="empty" style="padding:30px 10px;color:#bbb;text-align:center;font-size:13px">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.pick.emptyModel")}</div>`;
             return;
         }
         const all = (0, $c8d0cda675c311ab$export$80dfa8b494e18937)($382e02c9bbd5d50b$var$S.release, mOn.bin);
         if (!all.length) {
-            $c2.innerHTML = `<div class="empty" style="padding:30px 10px;color:#bbb;text-align:center;font-size:13px">\u{8BE5}\u{578B}\u{53F7}\u{6682}\u{65E0}\u{56FA}\u{4EF6}<br><small style="color:#ccc">\u{56FA}\u{4EF6}\u{5305}\u{FF1A}${mOn.bin}</small></div>`;
+            $c2.innerHTML = `<div class="empty" style="padding:30px 10px;color:#bbb;text-align:center;font-size:13px">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.pick.emptyFw", {
+                bin: mOn.bin
+            })}</div>`;
             return;
         }
         // 分组：stable 置顶
@@ -9309,10 +9646,10 @@ $382e02c9bbd5d50b$var$$("btn-2").addEventListener("click", async ()=>{
             return `<div style="padding:8px 12px 4px;font-size:11px;color:#aaa;background:#fafafa;letter-spacing:1px;border-bottom:1px solid #f0f0f0">${title} (${count})</div>`;
         }
         if (stable.length) {
-            rows.push(groupTitle("\u7A33\u5B9A\u7248", stable.length));
+            rows.push(groupTitle((0, $e717ec760da48baa$export$71511d61b312f219)("stable.title"), stable.length));
             stable.forEach((v, i)=>{
                 const isLatest = i === 0;
-                rows.push(`<div class="pick-item${pOn?.version === v.version && pOn?.channel === v.channel ? " on" : ""}" data-idx="${idx}" style="padding:10px 12px;border-bottom:1px solid #f4f4f4;cursor:pointer;transition:.15s;background:#fff" onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background=''">` + `<div style="display:flex;align-items:center;gap:8px">` + `<span style="font-weight:600">${v.version}</span>` + `<span style="font-size:11px;color:#999">${(0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(v.size)}</span>` + (isLatest ? `<span style="font-size:10px;color:var(--bs-primary-dark);background:var(--brand-soft);padding:1px 6px;border-radius:3px">\u{6700}\u{65B0}</span>` : "") + `</div>` + `</div>`);
+                rows.push(`<div class="pick-item${pOn?.version === v.version && pOn?.channel === v.channel ? " on" : ""}" data-idx="${idx}" style="padding:10px 12px;border-bottom:1px solid #f4f4f4;cursor:pointer;transition:.15s;background:#fff" onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background=''">` + `<div style="display:flex;align-items:center;gap:8px">` + `<span style="font-weight:600">${v.version}</span>` + `<span style="font-size:11px;color:#999">${(0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(v.size)}</span>` + (isLatest ? `<span style="font-size:10px;color:var(--bs-primary-dark);background:var(--brand-soft);padding:1px 6px;border-radius:3px">${(0, $e717ec760da48baa$export$71511d61b312f219)("latest.tag")}</span>` : "") + `</div>` + `</div>`);
                 idx++;
             });
         }
@@ -9365,12 +9702,14 @@ $382e02c9bbd5d50b$var$$("btn-2").addEventListener("click", async ()=>{
         const $ft = $382e02c9bbd5d50b$var$$("pick-footer");
         const $ok = $382e02c9bbd5d50b$var$$("mok");
         if (!mOn || !pOn) {
-            $ft.innerHTML = `<span style="color:#bbb">${!mOn ? "\u8BF7\u9009\u62E9\u578B\u53F7" : "\u8BF7\u9009\u62E9\u56FA\u4EF6\u7248\u672C"}</span>`;
+            $ft.innerHTML = `<span style="color:#bbb">${!mOn ? (0, $e717ec760da48baa$export$71511d61b312f219)("modal.pick.hint1") : (0, $e717ec760da48baa$export$71511d61b312f219)("modal.pick.hint2")}</span>`;
             $ok.disabled = true;
             return;
         }
         const fwName = `${mOn.bin}_${pOn.version}.bin`;
-        $ft.innerHTML = `<span style="color:#333;font-weight:600">${mOn.name}</span>` + `<span style="color:#888">\u{2192}</span>` + `<span style="color:var(--bs-primary);font-weight:600">${pOn.version}</span>` + `<span style="color:#888">\xb7</span>` + `<span style="color:#f08a24;font-weight:600">\u{6CE2}\u{7279}\u{7387} ${bOn}</span>`;
+        $ft.innerHTML = `<span style="color:#333;font-weight:600">${mOn.name}</span>` + `<span style="color:#888">\u{2192}</span>` + `<span style="color:var(--bs-primary);font-weight:600">${pOn.version}</span>` + `<span style="color:#888">\xb7</span>` + `<span style="color:#f08a24;font-weight:600">${(0, $e717ec760da48baa$export$71511d61b312f219)("col.current_baud", {
+            baud: bOn
+        })}</span>`;
         // `<span style="color:#aaa;font-family:Consolas,monospace;margin-left:auto">${fwName} · ${fmtSize(pOn.size)}</span>`;
         $ok.disabled = false;
     }
@@ -9388,9 +9727,13 @@ $382e02c9bbd5d50b$var$$("btn-2").addEventListener("click", async ()=>{
         if ($382e02c9bbd5d50b$var$S.esploader && bOn !== 115200) try {
             $382e02c9bbd5d50b$var$S.esploader.baudrate = bOn;
             await $382e02c9bbd5d50b$var$S.esploader.changeBaud();
-            $382e02c9bbd5d50b$var$logInfo(`\u{2705} \u{6CE2}\u{7279}\u{7387}\u{5207}\u{6362}\u{4E3A} ${bOn}`);
+            $382e02c9bbd5d50b$var$logInfo((0, $e717ec760da48baa$export$71511d61b312f219)("log.baudOk", {
+                baud: bOn
+            }));
         } catch (e) {
-            $382e02c9bbd5d50b$var$logWarn(`\u{6CE2}\u{7279}\u{7387}\u{5207}\u{6362}\u{5931}\u{8D25}\u{FF0C}\u{70E7}\u{5F55}\u{65F6}\u{53EF}\u{80FD}\u{7528} 115200\u{FF1A}${e?.message || e}`);
+            $382e02c9bbd5d50b$var$logWarn((0, $e717ec760da48baa$export$71511d61b312f219)("log.baudFail2", {
+                err: e?.message || e
+            }));
         }
         else if ($382e02c9bbd5d50b$var$S.esploader && bOn === 115200) try {
             $382e02c9bbd5d50b$var$S.esploader.baudrate = 115200;
@@ -9405,9 +9748,13 @@ $382e02c9bbd5d50b$var$$("btn-2").addEventListener("click", async ()=>{
     const fwName = `${m.bin}_${p.version}.bin`;
     // 状态区：提示已选择完成，可以开始烧录
     $382e02c9bbd5d50b$var$showStatus("text");
-    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = `\u{5DF2}\u{9009}\u{62E9} <b>${m.name}</b> \u{2192} <b>${p.version}</b> \xb7 \u{6CE2}\u{7279}\u{7387} <b>${$382e02c9bbd5d50b$var$S.baudRate}</b>\u{FF0C}\u{70B9}\u{51FB}<b>\u{70E7}\u{5F55}</b>\u{5F00}\u{59CB}\u{3002}`;
+    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = (0, $e717ec760da48baa$export$71511d61b312f219)("wiz.flash_ready", {
+        model: m.name,
+        version: p.version,
+        baud: $382e02c9bbd5d50b$var$S.baudRate
+    });
     $382e02c9bbd5d50b$var$goto(3);
-    $382e02c9bbd5d50b$var$setLabel(2, `<b>\u{5F53}\u{524D}\u{8BBE}\u{5907}\u{FF1A}</b><br>${m.name}<br><small>${m.chip} \xb7 ${m.note}</small><br>` + `<a class="link" id="chg-model">\u{66F4}\u{6362}\u{578B}\u{53F7}/\u{56FA}\u{4EF6} \u{203A}</a>`);
+    $382e02c9bbd5d50b$var$setLabel(2, `<b>${(0, $e717ec760da48baa$export$71511d61b312f219)("btn.current_device")}</b><br>${m.name}<br><small>${m.chip} \xb7 ${m.note}</small><br>` + `<a class="link" id="chg-model">${(0, $e717ec760da48baa$export$71511d61b312f219)("step2.change_firmware")}</a>`);
     $382e02c9bbd5d50b$var$$("chg-model").addEventListener("click", ()=>$382e02c9bbd5d50b$var$$("btn-2").click());
     // btn-2 选完就隐藏（左侧 label-2 里的"更换型号/固件"链接已经覆盖了更改功能）
     const b2 = $382e02c9bbd5d50b$var$$("btn-2");
@@ -9423,7 +9770,7 @@ $382e02c9bbd5d50b$var$$("btn-2").addEventListener("click", async ()=>{
     b3.disabled = false;
 }
 // 保存原始的 btn-2 显示状态，finishOk 时恢复
-const $382e02c9bbd5d50b$var$btn2OrigText = "\u9009\u62E9";
+const $382e02c9bbd5d50b$var$btn2OrigText = (0, $e717ec760da48baa$export$71511d61b312f219)("btn.select");
 // ---------------------------------------------------------------------------
 // ③→④ 烧录确认 → 拉固件 → esploader.writeFlash
 // ---------------------------------------------------------------------------
@@ -9431,7 +9778,12 @@ $382e02c9bbd5d50b$var$$("btn-3").addEventListener("click", ()=>{
     if (!$382e02c9bbd5d50b$var$S.pickedVersion) return;
     const p = $382e02c9bbd5d50b$var$S.pickedVersion;
     const fwName = `${$382e02c9bbd5d50b$var$S.model.bin}_${p.version}.bin`;
-    $382e02c9bbd5d50b$var$confirmModal("\u8B66\u544A", "\u70E7\u5F55\u6B64\u56FA\u4EF6\u5C06<b>\u64E6\u9664\u8BBE\u5907\u4E0A\u7684\u539F\u6709\u56FA\u4EF6</b>\uFF0C\u7528\u6237\u6570\u636E\u53EF\u80FD\u4E22\u5931\uFF0C\u8BF7\u8C28\u614E\u64CD\u4F5C<br><br>" + `<b>${$382e02c9bbd5d50b$var$S.model.name}</b> \u{2192} <b>${p.version}</b><br>` + `\u{56FA}\u{4EF6}\u{FF1A}${fwName} (${(0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(p.size)})<br>` + "\u8BF7\u5728\u70E7\u5F55\u8FC7\u7A0B\u4E2D\u4E0D\u8981\u62D4\u51FA\u8BBE\u5907\u6216\u5173\u95ED\u6D4F\u89C8\u5668\u3002", "\u7EE7\u7EED", $382e02c9bbd5d50b$var$startFlashing);
+    $382e02c9bbd5d50b$var$confirmModal((0, $e717ec760da48baa$export$71511d61b312f219)("modal.flash_confirm_title"), (0, $e717ec760da48baa$export$71511d61b312f219)("modal.flash_confirm", {
+        model: $382e02c9bbd5d50b$var$S.model.name,
+        version: p.version,
+        bin: fwName,
+        size: (0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(p.size)
+    }), (0, $e717ec760da48baa$export$71511d61b312f219)("btn.continue"), $382e02c9bbd5d50b$var$startFlashing);
 });
 async function $382e02c9bbd5d50b$var$startFlashing() {
     const m = $382e02c9bbd5d50b$var$S.model;
@@ -9441,22 +9793,29 @@ async function $382e02c9bbd5d50b$var$startFlashing() {
     $382e02c9bbd5d50b$var$$("btn-2").disabled = true;
     $382e02c9bbd5d50b$var$$("btn-3").disabled = true;
     // 烧录过程中隐藏"更换型号/固件"链接（避免用户误以为可以改）
-    $382e02c9bbd5d50b$var$setLabel(2, `<b>\u{5F53}\u{524D}\u{8BBE}\u{5907}\u{FF1A}</b><br>${m.name}<br><small>${m.chip} \xb7 ${m.note}</small>`);
+    $382e02c9bbd5d50b$var$setLabel(2, `<b>${(0, $e717ec760da48baa$export$71511d61b312f219)("btn.current_device")}</b><br>${m.name}<br><small>${m.chip} \xb7 ${m.note}</small>`);
     // 显示进度条
     $382e02c9bbd5d50b$var$showStatus("flash");
-    $382e02c9bbd5d50b$var$setPhase("\u51C6\u5907\u4E2D\u2026");
+    $382e02c9bbd5d50b$var$setPhase((0, $e717ec760da48baa$export$71511d61b312f219)("phase.preparing"));
     $382e02c9bbd5d50b$var$setProgress(0);
     if ($382e02c9bbd5d50b$var$CONFIG.LOG_WINDOW) $382e02c9bbd5d50b$var$logBox.classList.add("show");
-    $382e02c9bbd5d50b$var$logWarn(`==== \u{5F00}\u{59CB}\u{70E7}\u{5F55} ====`);
-    $382e02c9bbd5d50b$var$logInfo(`\u{76EE}\u{6807}\u{FF1A}${m.name} \u{2192} ${p.version}`);
-    $382e02c9bbd5d50b$var$logInfo(`\u{82AF}\u{7247}\u{FF1A}${m.chip} \xb7 Flash ${m.flashMb}MB \xb7 \u{56FA}\u{4EF6}\u{5305}\u{FF1A}${m.bin}`);
+    $382e02c9bbd5d50b$var$logWarn((0, $e717ec760da48baa$export$71511d61b312f219)("log.flashStart"));
+    $382e02c9bbd5d50b$var$logInfo((0, $e717ec760da48baa$export$71511d61b312f219)("log.flashTarget", {
+        model: m.name,
+        version: p.version
+    }));
+    $382e02c9bbd5d50b$var$logInfo((0, $e717ec760da48baa$export$71511d61b312f219)("log.flashChip", {
+        chip: m.chip,
+        flash: m.flashMb,
+        bin: m.bin
+    }));
     $382e02c9bbd5d50b$var$S.t0 = Date.now();
     $382e02c9bbd5d50b$var$_phase2StartMs = 0;
     $382e02c9bbd5d50b$var$_phase2EtaShown = 60;
     $382e02c9bbd5d50b$var$S.timer = window.setInterval($382e02c9bbd5d50b$var$tickEta, 1000);
     try {
         // ---- 1) 双源竞速拉固件 ----
-        $382e02c9bbd5d50b$var$setPhase("\u6B63\u5728\u4E0B\u8F7D\u56FA\u4EF6\u2026");
+        $382e02c9bbd5d50b$var$setPhase((0, $e717ec760da48baa$export$71511d61b312f219)("wiz.text3"));
         let last = 0;
         const buf = await (0, $c8d0cda675c311ab$export$ffc60442b66d084c)(p, (loaded, total)=>{
             if (total) {
@@ -9468,10 +9827,12 @@ async function $382e02c9bbd5d50b$var$startFlashing() {
             }
         });
         const data = new Uint8Array(buf);
-        $382e02c9bbd5d50b$var$logOk(`\u{56FA}\u{4EF6}\u{4E0B}\u{8F7D}\u{5B8C}\u{6210}\u{FF0C}${(0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(data.length)} \xb7 \u{6765}\u{6E90}\u{7ADE}\u{901F}\u{FF08}GitHub vs Gitee\u{FF09}`);
+        $382e02c9bbd5d50b$var$logOk((0, $e717ec760da48baa$export$71511d61b312f219)("log.download_done_src", {
+            size: (0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(data.length)
+        }));
         // ---- 2) esptool-js 烧录 ----
         const offset = p.factory ? 0 : 0x10000;
-        $382e02c9bbd5d50b$var$setPhase("\u6B63\u5728\u64E6\u9664\u5E76\u5199\u5165\u2026");
+        $382e02c9bbd5d50b$var$setPhase((0, $e717ec760da48baa$export$71511d61b312f219)("phase.erase"));
         const flashOptions = {
             fileArray: [
                 {
@@ -9499,7 +9860,9 @@ async function $382e02c9bbd5d50b$var$startFlashing() {
         $382e02c9bbd5d50b$var$setProgress(100);
         $382e02c9bbd5d50b$var$finishOk();
     } catch (e) {
-        $382e02c9bbd5d50b$var$logErr("\u274C \u70E7\u5F55\u5931\u8D25\uFF1A" + (e.message || e));
+        $382e02c9bbd5d50b$var$logErr((0, $e717ec760da48baa$export$71511d61b312f219)("log.flash_fail", {
+            msg: e.message || e
+        }));
         $382e02c9bbd5d50b$var$finishErr(e.message || String(e));
     }
 }
@@ -9523,7 +9886,7 @@ function $382e02c9bbd5d50b$var$tickEta() {
     // 阶段 1：下载（progress <= 50），不显示 ETA
     if (w <= 50) {
         $382e02c9bbd5d50b$var$_phase2StartMs = 0;
-        $382e02c9bbd5d50b$var$setPhase("\u6B63\u5728\u4E0B\u8F7D\u56FA\u4EF6\u2026");
+        $382e02c9bbd5d50b$var$setPhase((0, $e717ec760da48baa$export$71511d61b312f219)("wiz.text3"));
         return;
     }
     // 阶段 2 首次进入（progress 刚过 50%），重置计时器
@@ -9535,7 +9898,7 @@ function $382e02c9bbd5d50b$var$tickEta() {
     // 烧录到 95% 时，ETA 强制归零，显示即将完成
     if (w >= 95) {
         $382e02c9bbd5d50b$var$_phase2EtaShown = 0;
-        $382e02c9bbd5d50b$var$setPhase("\u6B63\u5728\u5199\u5165\u56FA\u4EF6\uFF0C\u5373\u5C06\u5B8C\u6210\u2026");
+        $382e02c9bbd5d50b$var$setPhase((0, $e717ec760da48baa$export$71511d61b312f219)("wiz.text5"));
         return;
     }
     // 进入写入阶段后等待 1 秒再开始估算（让速率稳定）
@@ -9553,12 +9916,12 @@ function $382e02c9bbd5d50b$var$tickEta() {
     $382e02c9bbd5d50b$var$_phase2EtaShown = Math.max(1, $382e02c9bbd5d50b$var$_phase2EtaShown - 0.5);
     const mm = String(Math.floor($382e02c9bbd5d50b$var$_phase2EtaShown / 60)).padStart(2, "0");
     const ss = String(Math.floor($382e02c9bbd5d50b$var$_phase2EtaShown % 60)).padStart(2, "0");
-    $382e02c9bbd5d50b$var$setPhase(`\u{6B63}\u{5728}\u{5199}\u{5165}\u{56FA}\u{4EF6}\u{FF0C}\u{9884}\u{8BA1}\u{5269}\u{4F59} ${mm}:${ss}`);
+    $382e02c9bbd5d50b$var$setPhase(`${(0, $e717ec760da48baa$export$71511d61b312f219)("phase.write")} ${mm}:${ss}`);
 }
 function $382e02c9bbd5d50b$var$finishOk() {
     clearInterval($382e02c9bbd5d50b$var$S.timer);
     $382e02c9bbd5d50b$var$S.flashing = false;
-    $382e02c9bbd5d50b$var$logOk("==== \u70E7\u5F55\u5B8C\u6210 ====");
+    $382e02c9bbd5d50b$var$logOk((0, $e717ec760da48baa$export$71511d61b312f219)("log.flash_complete_log"));
     // 显示完成勾圈
     $382e02c9bbd5d50b$var$showStatus("done");
     // 主动断开 USB 连接（烧录完成让设备重启到新固件，Web Serial 连接自动断开）
@@ -9575,7 +9938,7 @@ function $382e02c9bbd5d50b$var$finishOk() {
     $382e02c9bbd5d50b$var$setLabel(3, "");
     // 按钮恢复初始状态
     const b1 = $382e02c9bbd5d50b$var$$("btn-1");
-    b1.textContent = "\u8FDE\u63A5";
+    b1.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("btn.connect");
     b1.disabled = false;
     b1.classList.remove("ghost");
     b1.onclick = null;
@@ -9591,12 +9954,14 @@ function $382e02c9bbd5d50b$var$finishOk() {
 function $382e02c9bbd5d50b$var$finishErr(msg) {
     clearInterval($382e02c9bbd5d50b$var$S.timer);
     $382e02c9bbd5d50b$var$S.flashing = false;
-    $382e02c9bbd5d50b$var$logErr("\u274C \u70E7\u5F55\u5931\u8D25\uFF1A" + msg);
+    $382e02c9bbd5d50b$var$logErr((0, $e717ec760da48baa$export$71511d61b312f219)("log.flash_fail", {
+        msg: msg
+    }));
     // 烧录失败 → 重置页面（showStatus("text") 由 resetAll 内部调）
     $382e02c9bbd5d50b$var$resetAll();
     setTimeout(()=>{
-        $382e02c9bbd5d50b$var$openModal(`<div class="text-center text-danger-emphasis mb-2" style="font-size:24px">\u{274C} \u{70E7}\u{5F55}\u{5931}\u{8D25}</div>` + `<div class="text-center text-muted small">${msg}</div>` + `<div class="mt-3 small text-muted">\u{8BF7}\u{68C0}\u{67E5}\u{FF1A}<br>\xb7 USB \u{7EBF}\u{662F}\u{5426}\u{7A33}\u{5B9A}<br>\xb7 \u{8BBE}\u{5907}\u{662F}\u{5426}\u{88AB}\u{62D4}\u{51FA}<br>\xb7 \u{6CE2}\u{7279}\u{7387}\u{662F}\u{5426}\u{8FC7}\u{9AD8}\u{FF08}\u{5EFA}\u{8BAE} 115200 \u{91CD}\u{8BD5}\u{FF09}</div>`, "\u70E7\u5F55\u5931\u8D25");
-        $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = `<button class="btn btn-primary" data-bs-dismiss="modal">\u{786E}\u{5B9A}</button>`;
+        $382e02c9bbd5d50b$var$openModal(`<div class="text-center text-danger-emphasis mb-2" style="font-size:24px">\u{274C} ${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.err.title")}</div>` + `<div class="text-center text-muted small">${msg}</div>` + `<div class="mt-3 small text-muted">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.err_check")}</div>`, (0, $e717ec760da48baa$export$71511d61b312f219)("modal.err.title"));
+        $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = `<button class="btn btn-primary" data-bs-dismiss="modal">${(0, $e717ec760da48baa$export$71511d61b312f219)("btn.confirm")}</button>`;
     }, 200);
 }
 /** 重置页面到初始未连接状态（三步向导重置 + 按钮清空 + 弹窗隐藏） */ async function $382e02c9bbd5d50b$var$resetAll() {
@@ -9611,12 +9976,12 @@ function $382e02c9bbd5d50b$var$finishErr(msg) {
     $382e02c9bbd5d50b$var$showStatus("text");
     // 重置三步向导
     $382e02c9bbd5d50b$var$goto(0);
-    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = "\u8BF7\u5C06\u4F60\u7684<b>\u8BBE\u5907</b>\u63D2\u5165 USB \u63A5\u53E3\uFF0C<br>\u7136\u540E\u70B9\u51FB<b>\u8FDE\u63A5</b>\u6309\u94AE\u7EE7\u7EED\u3002";
+    $382e02c9bbd5d50b$var$$("wiz-text").innerHTML = (0, $e717ec760da48baa$export$71511d61b312f219)("wiz.text_full");
     $382e02c9bbd5d50b$var$setLabel(1, "");
     $382e02c9bbd5d50b$var$$("ci-card").style.display = "none";
     // 按钮恢复初始
     const b1 = $382e02c9bbd5d50b$var$$("btn-1");
-    b1.textContent = "\u8FDE\u63A5";
+    b1.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("btn.connect");
     b1.disabled = false;
     b1.classList.remove("ghost");
     b1.style.display = ""; // ← 恢复显示（onConnected 里隐藏过）
@@ -9645,8 +10010,8 @@ $382e02c9bbd5d50b$var$$("btnClr").addEventListener("click", ()=>{
 });
 /** Log 按钮 → JSZip 打包下载 */ $382e02c9bbd5d50b$var$$("btn-log").addEventListener("click", async ()=>{
     if (!$382e02c9bbd5d50b$var$logLines.length) {
-        $382e02c9bbd5d50b$var$openModal(`<div class="text-center text-muted small">\u{5F53}\u{524D}\u{6CA1}\u{6709}\u{70E7}\u{5F55}\u{65E5}\u{5FD7}\u{53EF}\u{6253}\u{5305}\u{3002}<br>\u{8BF7}\u{5148}\u{8FDE}\u{63A5}\u{8BBE}\u{5907}\u{6216}\u{6267}\u{884C}\u{70E7}\u{5F55}\u{64CD}\u{4F5C}\u{3002}</div>`, "\u4E0B\u8F7D\u65E5\u5FD7");
-        $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = `<button class="btn btn-primary" data-bs-dismiss="modal">\u{786E}\u{5B9A}</button>`;
+        $382e02c9bbd5d50b$var$openModal(`<div class="text-center text-muted small">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.log_empty_body")}</div>`, (0, $e717ec760da48baa$export$71511d61b312f219)("modal.log_empty_title"));
+        $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = `<button class="btn btn-primary" data-bs-dismiss="modal">${(0, $e717ec760da48baa$export$71511d61b312f219)("btn.confirm")}</button>`;
         return;
     }
     const zip = new JSZip();
@@ -9708,13 +10073,13 @@ async function $382e02c9bbd5d50b$var$openFirmwareDownloadModal() {
         }
         if (!$382e02c9bbd5d50b$var$S.release) $382e02c9bbd5d50b$var$S.release = await (0, $c8d0cda675c311ab$export$43da8f9f3db85bc9)();
     } catch (e) {
-        $382e02c9bbd5d50b$var$openModal(`<div class="text-center text-danger mb-2">\u{8FDC}\u{7A0B}\u{7248}\u{672C}\u{62C9}\u{53D6}\u{5931}\u{8D25}</div>` + `<div class="text-center text-muted small">${e.message}</div>`, "\u56FA\u4EF6\u5E93");
-        $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = `<button class="btn btn-primary" data-bs-dismiss="modal">\u{786E}\u{5B9A}</button>`;
+        $382e02c9bbd5d50b$var$openModal(`<div class="text-center text-danger mb-2">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.ver_fetch_fail")}</div>` + `<div class="text-center text-muted small">${e.message}</div>`, (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw_lib_title"));
+        $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = `<button class="btn btn-primary" data-bs-dismiss="modal">${(0, $e717ec760da48baa$export$71511d61b312f219)("btn.confirm")}</button>`;
         return;
     }
     let mOn = null; // 选中的型号
     let vOn = null; // 选中的版本（stable）
-    $382e02c9bbd5d50b$var$openModal(`<div class="picker3" style="height:var(--picker-firmware-h)">` + `<div class="col c1"><div class="hd">\u{578B}\u{53F7}</div><div id="fwMlist"></div></div>` + `<div class="col c2"><div class="hd">\u{7248}\u{672C}\u{53F7}\u{FF08}\u{7A33}\u{5B9A}\u{7248}\u{FF09}</div><div id="fwVlist"></div></div>` + `</div>` + `<div id="fwHint" style="margin-top:10px;font-size:12px;color:#888;min-height:16px;text-align:right">\u{8BF7}\u{9009}\u{62E9}\u{578B}\u{53F7}\u{548C}\u{7248}\u{672C}</div>`, "\u9009\u62E9\u56FA\u4EF6", `<button class="btn btn-primary btn-sm" id="fwdl" disabled>\u{4E0B}\u{8F7D}</button>`, "firmware");
+    $382e02c9bbd5d50b$var$openModal(`<div class="picker3" style="height:var(--picker-firmware-h)">` + `<div class="col c1"><div class="hd">${(0, $e717ec760da48baa$export$71511d61b312f219)("col.model")}</div><div id="fwMlist"></div></div>` + `<div class="col c2"><div class="hd">${(0, $e717ec760da48baa$export$71511d61b312f219)("col.firmware")}\u{FF08}${(0, $e717ec760da48baa$export$71511d61b312f219)("stable.title")}\u{FF09}</div><div id="fwVlist"></div></div>` + `</div>` + `<div id="fwHint" style="margin-top:10px;font-size:12px;color:#888;min-height:16px;text-align:right">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw_hint_pick")}</div>`, (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.title"), `<button class="btn btn-primary btn-sm" id="fwdl" disabled>${(0, $e717ec760da48baa$export$71511d61b312f219)("btn.download")}</button>`, "firmware");
     // footer 清空（下载按钮已移到标题栏右侧）
     $382e02c9bbd5d50b$var$$("modal-footer").innerHTML = "";
     // --- 渲染型号列 ---
@@ -9722,7 +10087,9 @@ async function $382e02c9bbd5d50b$var$openFirmwareDownloadModal() {
         $382e02c9bbd5d50b$var$$("fwMlist").innerHTML = (0, $9a0a70fde08c0ab8$export$93bc8c0f38bf0855).map((m, i)=>{
             const stableCount = $382e02c9bbd5d50b$var$S.release ? (0, $c8d0cda675c311ab$export$80dfa8b494e18937)($382e02c9bbd5d50b$var$S.release, m.bin, "stable").length : 0;
             const disabled = stableCount === 0;
-            return `<div class="it${mOn?.id === m.id ? " on" : ""}" data-i="${i}"${disabled ? ' style="color:#bbb;cursor:not-allowed"' : ""}>` + `<span>${m.name}</span>` + (stableCount ? `<span style="font-size:11px;color:#aaa;margin-left:auto">${stableCount}\u{7248}</span><span class="arr">\u{203A}</span>` : `<span style="margin-left:auto;color:#ddd">\u{2014}</span>`) + `</div>`;
+            return `<div class="it${mOn?.id === m.id ? " on" : ""}" data-i="${i}"${disabled ? ' style="color:#bbb;cursor:not-allowed"' : ""}>` + `<span>${m.name}</span>` + (stableCount ? `<span style="font-size:11px;color:#aaa;margin-left:auto">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.count_suffix", {
+                n: stableCount
+            })}</span><span class="arr">\u{203A}</span>` : `<span style="margin-left:auto;color:#ddd">\u{2014}</span>`) + `</div>`;
         }).join("");
         $382e02c9bbd5d50b$var$$("fwMlist").querySelectorAll(".it").forEach((el)=>{
             if (el.style.cursor === "not-allowed") return;
@@ -9739,17 +10106,17 @@ async function $382e02c9bbd5d50b$var$openFirmwareDownloadModal() {
     function renderV() {
         const c2 = $382e02c9bbd5d50b$var$$("fwVlist");
         if (!mOn || !$382e02c9bbd5d50b$var$S.release) {
-            c2.innerHTML = `<div class="empty">\u{8BF7}\u{5148}\u{9009}\u{62E9}\u{578B}\u{53F7}</div>`;
+            c2.innerHTML = `<div class="empty">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.emptyModel")}</div>`;
             return;
         }
         const list = (0, $c8d0cda675c311ab$export$80dfa8b494e18937)($382e02c9bbd5d50b$var$S.release, mOn.bin, "stable");
         if (!list.length) {
-            c2.innerHTML = `<div class="empty">\u{8BE5}\u{578B}\u{53F7}\u{6682}\u{65E0}\u{7A33}\u{5B9A}\u{7248}\u{56FA}\u{4EF6}</div>`;
+            c2.innerHTML = `<div class="empty">${(0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.emptyFw")}</div>`;
             return;
         }
         c2.innerHTML = list.map((v, i)=>{
             const isLatest = i === 0;
-            return `<div class="it${vOn?.version === v.version ? " on" : ""}" data-i="${i}">` + `<div class="rowv">` + `<span class="v">${v.version}</span>` + (isLatest ? `<span class="tag">\u{6700}\u{65B0}</span>` : "") + `</div>` + `<div class="d">${(0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(v.size)}</div>` + `</div>`;
+            return `<div class="it${vOn?.version === v.version ? " on" : ""}" data-i="${i}">` + `<div class="rowv">` + `<span class="v">${v.version}</span>` + (isLatest ? `<span class="tag">${(0, $e717ec760da48baa$export$71511d61b312f219)("latest.tag")}</span>` : "") + `</div>` + `<div class="d">${(0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(v.size)}</div>` + `</div>`;
         }).join("");
         c2.querySelectorAll(".it").forEach((el)=>{
             el.addEventListener("click", ()=>{
@@ -9765,19 +10132,23 @@ async function $382e02c9bbd5d50b$var$openFirmwareDownloadModal() {
         const hint = $382e02c9bbd5d50b$var$$("fwHint");
         if (!mOn || !vOn) {
             dlBtn.disabled = true;
-            hint.textContent = mOn ? "\u8BF7\u9009\u62E9\u7248\u672C\u53F7" : "\u8BF7\u9009\u62E9\u578B\u53F7";
+            hint.textContent = mOn ? (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.hint2") : (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.hint1");
             hint.style.color = "#aaa";
             return;
         }
         // 已选好 → 启用下载按钮
         dlBtn.disabled = false;
-        hint.textContent = `${mOn.name} \u{2192} ${vOn.version} \xb7 ${(0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(vOn.size)}`;
+        hint.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.picked", {
+            model: mOn.name,
+            version: vOn.version,
+            size: (0, $c8d0cda675c311ab$export$8c2a835c67f10f62)(vOn.size)
+        });
         hint.style.color = "#666";
         dlBtn.onclick = async ()=>{
             if (!mOn || !vOn) return;
             dlBtn.disabled = true;
-            dlBtn.textContent = "\u4E0B\u8F7D\u4E2D...";
-            hint.textContent = "\u6B63\u5728\u62C9\u53D6\u56FA\u4EF6\uFF0C\u8BF7\u7A0D\u5019\u2026";
+            dlBtn.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("btn.downloading");
+            hint.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.downloading");
             try {
                 // 统一走 raceFetchFirmware（受 GITEE_ONLY 开关控制，用 Gitee API v5）
                 const buf = await (0, $c8d0cda675c311ab$export$ffc60442b66d084c)(vOn);
@@ -9795,14 +10166,20 @@ async function $382e02c9bbd5d50b$var$openFirmwareDownloadModal() {
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                $382e02c9bbd5d50b$var$setFoot(`\u{2705} \u{5DF2}\u{89E6}\u{53D1}\u{4E0B}\u{8F7D}\u{FF1A}${fwName}\u{FF0C}\u{8BF7}\u{67E5}\u{770B}\u{6D4F}\u{89C8}\u{5668}\u{4E0B}\u{8F7D}\u{9879}`);
-                hint.textContent = `\u{2705} ${fwName} \u{5DF2}\u{53D1}\u{9001}\u{5230}\u{4E0B}\u{8F7D}\u{961F}\u{5217}`;
+                $382e02c9bbd5d50b$var$setFoot((0, $e717ec760da48baa$export$71511d61b312f219)("foot.download_triggered", {
+                    name: fwName
+                }));
+                hint.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.done", {
+                    name: fwName
+                });
             } catch (e) {
-                hint.textContent = "\u274C \u4E0B\u8F7D\u5931\u8D25\uFF1A" + e.message;
+                hint.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("modal.fw.fail", {
+                    msg: e.message
+                });
                 hint.style.color = "#e5533c";
             } finally{
                 dlBtn.disabled = false;
-                dlBtn.textContent = "\u4E0B\u8F7D";
+                dlBtn.textContent = (0, $e717ec760da48baa$export$71511d61b312f219)("btn.download");
             }
         };
     }
@@ -9814,8 +10191,8 @@ async function $382e02c9bbd5d50b$var$openFirmwareDownloadModal() {
 // ---------------------------------------------------------------------------
 $382e02c9bbd5d50b$var$goto(1);
 $382e02c9bbd5d50b$var$setLabel(1, "");
-$382e02c9bbd5d50b$var$setFoot("\u63D0\u793A\uFF1A\u672C\u9875\u9700\u4F7F\u7528\u684C\u9762\u7248 Chrome / Edge \u6253\u5F00");
-$382e02c9bbd5d50b$var$logInfo("\uD83D\uDE80 WLED Web Flash \u5DF2\u52A0\u8F7D \u2014 esptool-js + \u4E09\u6B65\u5411\u5BFC");
+$382e02c9bbd5d50b$var$setFoot((0, $e717ec760da48baa$export$71511d61b312f219)("foot.browser_hint"));
+$382e02c9bbd5d50b$var$logInfo((0, $e717ec760da48baa$export$71511d61b312f219)("log.loaded"));
 
 
-//# sourceMappingURL=typescript.d4536b2d.js.map
+//# sourceMappingURL=typescript.50059508.js.map

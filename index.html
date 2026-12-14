@@ -119,22 +119,36 @@
   background-color: var(--bs-primary) !important;
 }
 
-body {
+html, body {
   color: var(--text);
   background: #fff;
+  height: 100%;
   margin: 0;
-  padding: 16px;
+  padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  box-sizing: border-box;
+  padding: 16px;
 }
 
 .page-card {
+  box-sizing: border-box;
   background: #fff;
   border-radius: 22px;
   max-width: 1180px;
+  height: calc(100vh - 32px);
   margin: 0 auto;
   padding: 34px 40px 40px;
   position: relative;
+  overflow-y: auto;
   box-shadow: 0 8px 30px #2fb8a81f;
+}
+
+.modal-backdrop {
+  background-color: #00000014 !important;
 }
 
 .hidden {
@@ -148,7 +162,7 @@ body {
 
 #wiz-text {
   color: var(--bs-primary);
-  font-size: 21px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.6;
 }
@@ -218,7 +232,7 @@ body {
   color: var(--sub);
   width: 100%;
   margin-top: 16px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -786,19 +800,19 @@ body {
       <div class="icon-wrap">
         <i class="bi bi-memory fs-5"></i>
       </div>
-      <span class="lbl">固件库</span>
+      <span class="lbl" data-i18n="top.download">固件库</span>
     </button>
     <button class="ta-btn" id="btn-log">
       <div class="icon-wrap">
         <i class="bi bi-journal-text fs-5"></i>
       </div>
-      <span class="lbl">日志</span>
+      <span class="lbl" data-i18n="top.console">日志</span>
     </button>
     <button class="ta-btn" id="btn-forum">
       <div class="icon-wrap">
         <i class="bi bi-chat-dots fs-5"></i>
       </div>
-      <span class="lbl">论坛</span>
+      <span class="lbl" data-i18n="top.forum">论坛</span>
     </button>
   </div>
 
@@ -809,16 +823,16 @@ body {
 
     <!-- ② 烧录进度条（Bootstrap progress） -->
     <div class="progress-box hidden" id="progress-box">
-      <div class="text-brand fw-semibold mb-2" id="p-title" style="font-size: 17px">烧录中，请勿拔出设备或关闭浏览器</div>
+      <div class="text-brand fw-semibold mb-2" id="p-title" style="font-size: 14px" data-i18n="phase.write">烧录中，请勿拔出设备或关闭浏览器</div>
       <div class="progress" style="max-width: 560px; height: 10px; margin: 0 auto">
         <div class="progress-bar bg-brand" id="p-fill" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
       </div>
-      <div id="p-tip" class="text-muted mt-2" style="font-size: 13px">准备中…</div>
+      <div id="p-tip" class="text-muted mt-2" style="font-size: 13px" data-i18n="phase.preparing">准备中…</div>
     </div>
 
     <!-- ③ 烧录完成小勾圈 -->
     <div class="done-box hidden" id="done-box">
-      <div class="text-brand fw-semibold mb-2" id="done-msg" style="font-size: 14px">烧录完成</div>
+      <div class="text-brand fw-semibold mb-2" id="done-msg" style="font-size: 14px" data-i18n="done.title">烧录完成</div>
       <div class="done-circle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
       </div>
@@ -841,7 +855,7 @@ body {
         </svg>
       </div>
       <div class="label" id="label-1"></div>
-      <button class="btn btn-primary" id="btn-1">连接</button>
+      <button class="btn btn-primary" id="btn-1" data-i18n="btn.connect">连接</button>
     </div>
 
     <div class="line" id="line-1"></div>
@@ -859,7 +873,7 @@ body {
         </svg>
       </div>
       <div class="label" id="label-2"></div>
-      <button class="btn btn-primary" id="btn-2" style="display: none">选择</button>
+      <button class="btn btn-primary" id="btn-2" style="display: none" data-i18n="btn.select">选择</button>
     </div>
 
     <div class="line" id="line-2"></div>
@@ -871,7 +885,7 @@ body {
         </svg>
       </div>
       <div class="label" id="label-3"></div>
-      <button class="btn btn-primary" id="btn-3" style="display: none">烧录</button>
+      <button class="btn btn-primary" id="btn-3" style="display: none" data-i18n="top.flash">烧录</button>
     </div>
   </div>
 
@@ -882,7 +896,7 @@ body {
   <div class="log-box" id="log-box">
     <div class="d-flex justify-content-between align-items-center bg-dark text-light rounded-top px-3 py-2" style="font-size: 12px">
       <span><i class="bi bi-terminal me-1"></i>Flasher Log</span>
-      <button class="btn btn-outline-primary btn-sm" id="btnClr">清屏</button>
+      <button class="btn btn-outline-primary btn-sm" id="btnClr" data-i18n="top.clear">清屏</button>
     </div>
     <div class="log-bd" id="logBd"></div>
   </div>
@@ -918,7 +932,7 @@ body {
 
 <!-- Bootstrap 5.3 JS Bundle（含 Modal、Progress 等组件逻辑） -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="typescript.d4536b2d.js" type="module"></script>
+<script src="typescript.50059508.js" type="module"></script>
 
 
 </body></html>
